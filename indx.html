@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0f1e">
+<title>NetGuard | ความปลอดภัยและดูแลระบบเครือข่าย</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f1e;--bg2:#111833;--card:#151d3b;--line:#24305e;--pri:#00e5ff;--acc:#7c4dff;--ok:#00e676;--warn:#ffb300;--bad:#ff5252;--txt:#e6ebff;--mut:#8a94c2}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+body{font-family:'Prompt',sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.container{width:92%;max-width:1200px;margin:auto}
+.btn{display:inline-block;padding:12px 28px;border-radius:30px;font-weight:600;border:none;cursor:pointer;font-family:inherit;font-size:1rem;transition:.3s}
+.btn-pri{background:linear-gradient(90deg,var(--pri),var(--acc));color:#fff}
+.btn-pri:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,229,255,.35)}
+.btn-out{border:2px solid var(--pri);color:var(--pri);background:transparent}
+.btn-sm{padding:6px 14px;font-size:.85rem}
+/* ---------- เว็บไซต์ ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(10,15,30,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-size:1.4rem;font-weight:700}.logo span{color:var(--pri)}
+.menu{display:flex;gap:24px;list-style:none;align-items:center}
+.menu a:hover{color:var(--pri)}
+.burger{display:none;font-size:1.7rem;cursor:pointer}
+.hero{padding:120px 0;text-align:center;background:radial-gradient(circle at 30% 20%,rgba(124,77,255,.25),transparent 50%),radial-gradient(circle at 70% 80%,rgba(0,229,255,.2),transparent 50%)}
+.hero h1{font-size:2.8rem;line-height:1.3;margin-bottom:16px}
+.hero h1 span{background:linear-gradient(90deg,var(--pri),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:1.15rem;max-width:700px;margin:0 auto 30px}
+.btns{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+section{padding:80px 0}
+.title{text-align:center;margin-bottom:45px}.title h2{font-size:2rem}.title p{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;transition:.3s}
+.card:hover{border-color:var(--pri);transform:translateY(-6px)}
+.card .icon{font-size:2.4rem;margin-bottom:10px}
+.card h3{margin-bottom:8px}.card p{color:var(--mut)}
+.price{text-align:center}.price .amt{font-size:2.2rem;font-weight:700;color:var(--pri);margin:10px 0}
+.price ul{list-style:none;color:var(--mut);margin:15px 0 25px}.price li{padding:5px 0}
+.price.hot{border:2px solid var(--acc);position:relative}
+.price.hot::before{content:'ยอดนิยม';position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--acc);padding:2px 14px;border-radius:20px;font-size:.8rem}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact p{margin-bottom:10px}
+input,select,textarea{width:100%;padding:12px;margin-bottom:14px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;color:var(--txt);font-family:inherit;font-size:1rem}
+input[type=range]{padding:0;accent-color:var(--pri)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri)}
+footer{text-align:center;padding:25px;color:var(--mut);border-top:1px solid var(--line)}
+/* ---------- แอป ---------- */
+.app{display:flex;min-height:100vh}
+.side{width:230px;background:var(--bg2);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh}
+.side .logo{margin-bottom:30px;padding-left:8px}
+.tab{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:6px;border-radius:10px;background:none;border:none;color:var(--mut);font-family:inherit;font-size:1rem;cursor:pointer}
+.tab.active,.tab:hover{background:var(--card);color:var(--pri)}
+.main{flex:1;padding:28px;overflow-x:hidden}
+.pane{display:none}.pane.active{display:block}
+.pane h2{margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.kpi small{color:var(--mut)}.kpi b{display:block;font-size:1.8rem}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.box h3{font-size:1.05rem;margin-bottom:12px}
+canvas{width:100%;height:220px;display:block}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mut);font-weight:400}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}.off{background:var(--bad);box-shadow:0 0 8px var(--bad)}
+.log{max-height:240px;overflow-y:auto;font-size:.85rem}
+.log div{padding:7px 0;border-bottom:1px dashed var(--line)}
+.lv-info{color:var(--pri)}.lv-warn{color:var(--warn)}.lv-bad{color:var(--bad)}
+.bar{height:10px;background:var(--bg2);border-radius:10px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;transition:.4s}
+.rules{list-style:none;margin-top:10px}.rules li{padding:4px 0}
+.chk label{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:20px;height:20px;margin:0;flex-shrink:0;accent-color:var(--pri)}
+.ticket{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tag{padding:2px 10px;border-radius:20px;font-size:.78rem}
+.p-high{background:rgba(255,82,82,.2);color:var(--bad)}.p-mid{background:rgba(255,179,0,.2);color:var(--warn)}.p-low{background:rgba(0,230,118,.2);color:var(--ok)}
+.done{opacity:.5;text-decoration:line-through}
+.info-list div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.info-list span{color:var(--mut)}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--acc);padding:10px 22px;border-radius:30px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:860px){
+  .menu{display:none;position:absolute;top:62px;left:0;width:100%;flex-direction:column;background:var(--bg2);padding:20px}
+  .menu.show{display:flex}.burger{display:block}
+  .hero h1{font-size:2rem}.contact,.row2{grid-template-columns:1fr}
+  .side{position:fixed;bottom:0;top:auto;width:100%;height:auto;display:flex;padding:6px;z-index:60;border-right:none;border-top:1px solid var(--line)}
+  .side .logo{display:none}
+  .tab{text-align:center;font-size:.72rem;padding:8px 2px;margin:0}
+  .main{padding:18px 14px 90px}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= เว็บไซต์ ======================= -->
+<div id="site">
+  <header><nav class="container">
+    <div class="logo">🛡️ Net<span>Guard</span></div>
+    <ul class="menu" id="menu">
+      <li><a href="#services">บริการ</a></li>
+      <li><a href="#pricing">แพ็กเกจ</a></li>
+      <li><a href="#contact">ติดต่อ</a></li>
+      <li><a href="#app" class="btn btn-pri btn-sm">เปิดแอป</a></li>
+    </ul>
+    <div class="burger" onclick="$('#menu').classList.toggle('show')">☰</div>
+  </nav></header>
+
+  <div class="hero"><div class="container">
+    <h1>ปกป้องเครือข่ายองค์กรของคุณ<br><span>ตลอด 24 ชั่วโมง</span></h1>
+    <p>บริการดูแลระบบเครือข่ายและความปลอดภัยไซเบอร์ครบวงจร ตั้งแต่ Firewall, Monitoring ไปจนถึงการรับมือภัยคุกคาม</p>
+    <div class="btns">
+      <a href="#app" class="btn btn-pri">🚀 ทดลองใช้แอป</a>
+      <a href="#contact" class="btn btn-out">ปรึกษาฟรี</a>
+      <button class="btn btn-out install" hidden onclick="installApp()">📲 ติดตั้งแอป</button>
+    </div>
+  </div></div>
+
+  <section id="services"><div class="container">
+    <div class="title"><h2>บริการของเรา</h2><p>ดูแลครบทุกชั้นของระบบเครือข่าย</p></div>
+    <div class="grid">
+      <div class="card"><div class="icon">🧱</div><h3>Firewall & UTM</h3><p>ติดตั้งและตั้งค่าไฟร์วอลล์ กรองเว็บไซต์อันตราย ป้องกันการบุกรุก</p></div>
+      <div class="card"><div class="icon">📡</div><h3>Network Monitoring 24/7</h3><p>เฝ้าระวังอุปกรณ์และทราฟฟิกตลอดเวลา แจ้งเตือนทันทีเมื่อผิดปกติ</p></div>
+      <div class="card"><div class="icon">🕵️</div><h3>Penetration Testing</h3><p>ทดสอบเจาะระบบเพื่อหาช่องโหว่ก่อนผู้ไม่หวังดีจะพบ</p></div>
+      <div class="card"><div class="icon">🛠️</div><h3>ดูแลระบบรายเดือน (MA)</h3><p>อัปเดตแพตช์ ดูแล Server, Switch, Wi-Fi และแก้ปัญหานอกสถานที่</p></div>
+      <div class="card"><div class="icon">💾</div><h3>Backup & Disaster Recovery</h3><p>สำรองข้อมูลอัตโนมัติ กู้คืนระบบได้รวดเร็วเมื่อเกิดเหตุ</p></div>
+      <div class="card"><div class="icon">🎓</div><h3>อบรม Security Awareness</h3><p>สอนพนักงานรู้ทันฟิชชิง มัลแวร์ และมิจฉาชีพออนไลน์</p></div>
+    </div>
+  </div></section>
+
+  <section id="pricing" style="background:var(--bg2)"><div class="container">
+    <div class="title"><h2>แพ็กเกจบริการ</h2><p>เลือกให้เหมาะกับขนาดองค์กร</p></div>
+    <div class="grid">
+      <div class="card price"><h3>Starter</h3><div class="amt">฿4,900<small>/เดือน</small></div>
+        <ul><li>อุปกรณ์สูงสุด 20 เครื่อง</li><li>Monitoring เวลาทำการ</li><li>รายงานรายเดือน</li></ul>
+        <a href="#contact" class="btn btn-out">เลือกแพ็กเกจ</a></div>
+      <div class="card price hot"><h3>Business</h3><div class="amt">฿12,900<small>/เดือน</small></div>
+        <ul><li>อุปกรณ์สูงสุด 100 เครื่อง</li><li>Monitoring 24/7</li><li>Firewall Management</li><li>Onsite 2 ครั้ง/เดือน</li></ul>
+        <a href="#contact" class="btn btn-pri">เลือกแพ็กเกจ</a></div>
+      <div class="card price"><h3>Enterprise</h3><div class="amt">ติดต่อเรา</div>
+        <ul><li>ไม่จำกัดอุปกรณ์</li><li>SOC เฉพาะองค์กร</li><li>Pentest รายปี</li><li>SLA ตอบสนอง 1 ชม.</li></ul>
+        <a href="#contact" class="btn btn-out">ขอใบเสนอราคา</a></div>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="container">
+    <div class="title"><h2>ติดต่อเรา</h2><p>ประเมินความเสี่ยงเครือข่ายฟรี</p></div>
+    <div class="contact">
+      <form id="siteForm">
+        <input placeholder="ชื่อ-นามสกุล / บริษัท" required>
+        <input type="tel" placeholder="เบอร์โทรศัพท์" required>
+        <input type="email" placeholder="อีเมล">
+        <textarea rows="4" placeholder="เล่าปัญหาหรือความต้องการของคุณ"></textarea>
+        <button class="btn btn-pri">ส่งข้อความ</button>
+      </form>
+      <div>
+        <h3>NetGuard Co., Ltd.</h3><br>
+        <p>📍 99 ถนนพระราม 9 ห้วยขวาง กรุงเทพฯ 10310</p>
+        <p>📞 02-XXX-XXXX (สายด่วน 24 ชม.)</p>
+        <p>✉️ support@netguard.co.th</p>
+        <p>💬 LINE: @netguard</p>
+      </div>
+    </div>
+  </div></section>
+
+  <footer>© 2025 NetGuard. สงวนลิขสิทธิ์</footer>
+</div>
+
+<!-- ======================= แอป ======================= -->
+<div id="app" hidden>
+<div class="app">
+  <aside class="side">
+    <div class="logo">🛡️ Net<span>Guard</span></div>
+    <button class="tab active" data-tab="dash">📊 แดชบอร์ด</button>
+    <button class="tab" data-tab="net">🌐 การเชื่อมต่อ</button>
+    <button class="tab" data-tab="pw">🔑 รหัสผ่าน</button>
+    <button class="tab" data-tab="chk">✅ ตรวจระบบ</button>
+    <button class="tab" data-tab="tk">🎫 แจ้งปัญหา</button>
+    <a class="tab" href="#">🏠 หน้าเว็บ</a>
+  </aside>
+
+  <main class="main">
+    <!-- แดชบอร์ด -->
+    <div class="pane active" id="dash">
+      <h2>📊 ภาพรวมเครือข่าย</h2>
+      <div class="kpis">
+        <div class="kpi"><small>อุปกรณ์ออนไลน์</small><b id="kOnline">-</b></div>
+        <div class="kpi"><small>ภัยคุกคามที่บล็อกวันนี้</small><b id="kThreat" style="color:var(--bad)">0</b></div>
+        <div class="kpi"><small>แบนด์วิดท์ปัจจุบัน</small><b id="kBw" style="color:var(--pri)">0</b></div>
+        <div class="kpi"><small>Uptime 30 วัน</small><b style="color:var(--ok)">99.98%</b></div>
+      </div>
+      <div class="row2">
+        <div class="box"><h3>ปริมาณการใช้งาน (Mbps)</h3><canvas id="chart"></canvas></div>
+        <div class="box"><h3>เหตุการณ์ล่าสุด</h3><div class="log" id="log"></div></div>
+      </div>
+      <div class="box"><h3>สถานะอุปกรณ์</h3>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>อุปกรณ์</th><th>IP</th><th>ประเภท</th><th>สถานะ</th><th>Latency</th></tr></thead>
+          <tbody id="devs"></tbody>
+        </table></div>
+      </div>
+      <p style="color:var(--mut);font-size:.85rem">* ข้อมูลในหน้านี้เป็นข้อมูลจำลองเพื่อสาธิต</p>
+    </div>
+
+    <!-- การเชื่อมต่อ -->
+    <div class="pane" id="net">
+      <h2>🌐 ตรวจสอบการเชื่อมต่อของคุณ</h2>
+      <div class="box info-list" id="netInfo"></div>
+      <button class="btn btn-pri" onclick="netCheck()">ตรวจสอบอีกครั้ง</button>
+    </div>
+
+    <!-- รหัสผ่าน -->
+    <div class="pane" id="pw">
+      <h2>🔑 ตรวจความแข็งแรงรหัสผ่าน</h2>
+      <div class="box">
+        <input id="pwIn" type="text" autocomplete="off" placeholder="พิมพ์รหัสผ่านเพื่อทดสอบ (ไม่มีการส่งข้อมูลออกจากเครื่อง)">
+        <div class="bar"><i id="pwBar"></i></div>
+        <b id="pwLabel">-</b> <span id="pwTime" style="color:var(--mut)"></span>
+        <ul class="rules" id="pwRules"></ul>
+      </div>
+      <div class="box"><h3>สร้างรหัสผ่านแบบสุ่ม</h3>
+        <input id="genLen" type="range" min="8" max="32" value="16"> ความยาว: <b id="genLenV">16</b> ตัวอักษร
+        <input id="genOut" readonly style="margin-top:12px;font-family:monospace">
+        <button class="btn btn-pri btn-sm" onclick="genPw()">🔄 สุ่มใหม่</button>
+        <button class="btn btn-out btn-sm" onclick="copyPw()">📋 คัดลอก</button>
+      </div>
+    </div>
+
+    <!-- เช็กลิสต์ -->
+    <div class="pane" id="chk">
+      <h2>✅ แบบตรวจความปลอดภัยองค์กร</h2>
+      <div class="box"><b>คะแนน: <span id="chkScore">0</span>%</b>
+        <div class="bar"><i id="chkBar"></i></div><span id="chkMsg" style="color:var(--mut)"></span></div>
+      <div class="box chk" id="chkList"></div>
+    </div>
+
+    <!-- แจ้งปัญหา -->
+    <div class="pane" id="tk">
+      <h2>🎫 แจ้งปัญหา / ขอรับบริการ</h2>
+      <div class="row2">
+        <div class="box"><h3>รายการแจ้ง</h3><div id="tkList"></div></div>
+        <form class="box" id="tkForm"><h3>แจ้งปัญหาใหม่</h3>
+          <input id="tkTitle" placeholder="เช่น อินเทอร์เน็ตชั้น 3 ใช้ไม่ได้" required>
+          <select id="tkPri"><option value="high">ด่วนมาก</option><option value="mid" selected>ปานกลาง</option><option value="low">ทั่วไป</option></select>
+          <textarea id="tkDetail" rows="4" placeholder="รายละเอียดเพิ่มเติม"></textarea>
+          <button class="btn btn-pri" style="width:100%">ส่งเรื่อง</button>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $=s=>document.querySelectorAll(s);
+const store={get:(k,d)=>JSON.parse(localStorage.getItem(k))??d,set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
+
+/* ---------- สลับหน้าเว็บ / แอป ---------- */
+let inApp=null, started=false;
+function route(){
+  const a=location.hash==='#app';
+  if(a===inApp)return; inApp=a;
+  $('#site').hidden=a; $('#app').hidden=!a; window.scrollTo(0,0);
+  if(a&&!started){started=true;startApp();}
+  if(a)drawChart();
+}
+window.addEventListener('hashchange',route); route();
+$('.menu a').forEach(a=>a.addEventListener('click',()=>$('#menu').classList.remove('show')));
+$('#siteForm').onsubmit=e=>{e.preventDefault();toast('ขอบคุณครับ ทีมงานจะติดต่อกลับภายใน 24 ชม.');e.target.reset();};
+
+$('.tab[data-tab]').forEach(b=>b.onclick=()=>{
+  $('.tab').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  $('.pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));
+  if(b.dataset.tab==='dash')drawChart();
+});
+
+/* ---------- แดชบอร์ด (จำลอง) ---------- */
+const devices=[
+  {name:'Core Router',ip:'192.168.1.1',type:'Router'},
+  {name:'Firewall',ip:'192.168.1.2',type:'Firewall'},
+  {name:'Core Switch',ip:'192.168.1.3',type:'Switch'},
+  {name:'File Server',ip:'192.168.1.10',type:'Server'},
+  {name:'Web Server',ip:'192.168.1.20',type:'Server'},
+  {name:'Wi-Fi AP ชั้น 2',ip:'192.168.1.50',type:'Access Point'}
+].map(d=>({...d,up:true,ms:0}));
+const traffic={down:Array(40).fill(300),up:Array(40).fill(100)};
+let threats=0;
+const events=[
+  ['info','ผู้ใช้ admin เข้าสู่ระบบสำเร็จ'],['warn','ตรวจพบการสแกนพอร์ตจาก IP ภายนอก'],
+  ['bad','บล็อกความพยายาม Brute-force SSH'],['info','อัปเดตฐานข้อมูลไวรัสเรียบร้อย'],
+  ['warn','CPU ของ Firewall สูงกว่า 80%'],['bad','บล็อกการเชื่อมต่อไปยังโดเมนฟิชชิง'],
+  ['info','สำรองข้อมูล File Server สำเร็จ'],['bad','บล็อกไฟล์แนบที่มีมัลแวร์ในอีเมล']
+];
+function addLog(lv,msg){
+  const d=document.createElement('div');d.className='lv-'+lv;
+  d.textContent=`[${new Date().toLocaleTimeString('th-TH')}] ${msg}`;
+  $('#log').prepend(d); if($('#log').children.length>30)$('#log').lastChild.remove();
+}
+const walk=(v,step,min,max)=>Math.min(max,Math.max(min,v+(Math.random()-.5)*step));
+function tick(){
+  devices.forEach(d=>{
+    if(d.up&&Math.random()<.015){d.up=false;addLog('bad',`${d.name} (${d.ip}) ไม่ตอบสนอง`);}
+    else if(!d.up&&Math.random()<.3){d.up=true;addLog('info',`${d.name} กลับมาออนไลน์`);}
+    d.ms=Math.round(1+Math.random()*(d.type==='Server'?6:18));
+  });
+  traffic.down.push(Math.round(walk(traffic.down.at(-1),120,80,750)));traffic.down.shift();
+  traffic.up.push(Math.round(walk(traffic.up.at(-1),50,20,300)));traffic.up.shift();
+  if(Math.random()<.3){const e=events[Math.floor(Math.random()*events.length)];addLog(...e);if(e[0]==='bad')threats++;}
+  const on=devices.filter(d=>d.up).length;
+  $('#kOnline').textContent=`${on}/${devices.length}`;
+  $('#kOnline').style.color=on===devices.length?'var(--ok)':'var(--warn)';
+  $('#kThreat').textContent=threats.toLocaleString();
+  $('#kBw').textContent=traffic.down.at(-1)+' Mbps';
+  $('#devs').innerHTML=devices.map(d=>`<tr><td>${d.name}</td><td>${d.ip}</td><td>${d.type}</td>
+    <td><span class="dot ${d.up?'on':'off'}"></span>${d.up?'ออนไลน์':'ออฟไลน์'}</td><td>${d.up?d.ms+' ms':'-'}</td></tr>`).join('');
+  drawChart();
+}
+function drawChart(){
+  const c=$('#chart'),w=c.clientWidth,h=c.clientHeight; if(!w)return;
+  const r=devicePixelRatio||1; c.width=w*r; c.height=h*r;
+  const x=c.getContext('2d'); x.scale(r,r);
+  x.strokeStyle='#24305e'; x.lineWidth=1;
+  for(let i=1;i<4;i++){const y=h/4*i;x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke();}
+  const max=800;
+  [[traffic.down,'#00e5ff','Download'],[traffic.up,'#7c4dff','Upload']].forEach(([arr,col,name],k)=>{
+    x.beginPath();
+    arr.forEach((v,i)=>{const px=i/(arr.length-1)*w,py=h-v/max*h;i?x.lineTo(px,py):x.moveTo(px,py);});
+    x.strokeStyle=col; x.lineWidth=2.5; x.stroke();
+    x.lineTo(w,h); x.lineTo(0,h); x.closePath(); x.fillStyle=col+'22'; x.fill();
+    x.fillStyle=col; x.font='12px Prompt'; x.fillText(`■ ${name} ${arr.at(-1)} Mbps`,10+k*160,18);
+  });
+}
+window.addEventListener('resize',drawChart);
+
+/* ---------- ตรวจการเชื่อมต่อ ---------- */
+async function netCheck(){
+  const c=navigator.connection||{};
+  const rows=[
+    ['สถานะอินเทอร์เน็ต',navigator.onLine?'🟢 ออนไลน์':'🔴 ออฟไลน์'],
+    ['การเชื่อมต่อเว็บนี้',location.protocol==='https:'?'🔒 HTTPS (เข้ารหัส)':'⚠️ ไม่ได้เข้ารหัส'],
+    ['ประเภทเครือข่าย',c.effectiveType?c.effectiveType.toUpperCase():'ไม่ทราบ'],
+    ['ความเร็วโดยประมาณ',c.downlink?c.downlink+' Mbps':'ไม่ทราบ'],
+    ['ระบบปฏิบัติการ',navigator.userAgentData?.platform||navigator.platform||'-'],
+    ['IP สาธารณะ','กำลังตรวจ...'],['Latency','กำลังวัด...']
+  ];
+  const render=()=>$('#netInfo').innerHTML=rows.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
+  render();
+  try{const r=await fetch('https://api.ipify.org?format=json');rows[5][1]=(await r.json()).ip;}catch{rows[5][1]='ตรวจไม่ได้';}
+  render();
+  try{const t=performance.now();await fetch('https://www.google.com/favicon.ico?'+Date.now(),{mode:'no-cors',cache:'no-store'});
+      rows[6][1]=Math.round(performance.now()-t)+' ms';}catch{rows[6][1]='วัดไม่ได้';}
+  render();
+}
+
+/* ---------- รหัสผ่าน ---------- */
+const common=['123456','password','12345678','qwerty','111111','123456789','abc123','password1','iloveyou','admin','welcome','1234567890','p@ssw0rd'];
+function crackTime(bits){
+  const s=Math.pow(2,bits)/1e10/2;
+  if(s<1)return 'ทันที'; if(s>31536e9)return 'มากกว่าล้านปี';
+  for(const [d,n] of [[31536e6,'พันปี'],[31536e3,'ปี'],[2592e3,'เดือน'],[86400,'วัน'],[3600,'ชั่วโมง'],[60,'นาที'],[1,'วินาที']])
+    if(s>=d)return Math.floor(s/d).toLocaleString()+' '+n;
+}
+$('#pwIn').oninput=e=>{
+  const p=e.target.value, isCommon=common.includes(p.toLowerCase());
+  const rules=[
+    [p.length>=12,'ความยาวอย่างน้อย 12 ตัวอักษร'],[/[a-z]/.test(p),'มีตัวพิมพ์เล็ก (a-z)'],
+    [/[A-Z]/.test(p),'มีตัวพิมพ์ใหญ่ (A-Z)'],[/\d/.test(p),'มีตัวเลข (0-9)'],
+    [/[^A-Za-z0-9]/.test(p),'มีสัญลักษณ์พิเศษ (!@#$...)'],
+    [!isCommon&&!/(.)\1{2,}/.test(p),'ไม่ใช่รหัสยอดนิยม และไม่มีตัวซ้ำติดกัน']
+  ];
+  let pool=0;
+  if(/[a-z]/.test(p))pool+=26; if(/[A-Z]/.test(p))pool+=26; if(/\d/.test(p))pool+=10; if(/[^A-Za-z0-9]/.test(p))pool+=33;
+  const bits=isCommon?0:p.length*Math.log2(pool||1);
+  const lv=bits<28?['อ่อนมาก','var(--bad)']:bits<45?['อ่อน','var(--bad)']:bits<60?['ปานกลาง','var(--warn)']:bits<80?['แข็งแรง','var(--ok)']:['แข็งแรงมาก','var(--ok)'];
+  $('#pwBar').style.width=(p?Math.max(5,Math.min(100,bits/80*100)):0)+'%';
+  $('#pwBar').style.background=lv[1];
+  $('#pwLabel').textContent=p?lv[0]:'-'; $('#pwLabel').style.color=lv[1];
+  $('#pwTime').textContent=p?'· เวลาที่ใช้เดาโดยประมาณ: '+crackTime(bits):'';
+  $('#pwRules').innerHTML=p?rules.map(([ok,t])=>`<li style="color:${ok?'var(--ok)':'var(--mut)'}">${ok?'✔':'✖'} ${t}</li>`).join(''):'';
+};
+function genPw(){
+  const L=+$('#genLen').value, cs='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*-_=+?';
+  $('#genOut').value=[...crypto.getRandomValues(new Uint32Array(L))].map(n=>cs[n%cs.length]).join('');
+}
+$('#genLen').oninput=e=>{$('#genLenV').textContent=e.target.value;genPw();};
+function copyPw(){navigator.clipboard.writeText($('#genOut').value).then(()=>toast('คัดลอกรหัสผ่านแล้ว'));}
+
+/* ---------- เช็กลิสต์ ---------- */
+const checks=[
+  'ติดตั้ง Firewall และตั้งค่ากฎอย่างเหมาะสม','เปลี่ยนรหัสผ่านเริ่มต้นของ Router/Switch ทุกตัว',
+  'อัปเดต Firmware และระบบปฏิบัติการสม่ำเสมอ','ติดตั้งและอัปเดต Antivirus / EDR ทุกเครื่อง',
+  'เปิดใช้ MFA (ยืนยันตัวตน 2 ชั้น) กับระบบสำคัญ','แยก Wi-Fi แขก (Guest) ออกจากเครือข่ายหลัก',
+  'ใช้การเข้ารหัส WPA2/WPA3 สำหรับ Wi-Fi','สำรองข้อมูลตามหลัก 3-2-1 และทดสอบกู้คืน',
+  'เก็บ Log การใช้งานไม่น้อยกว่า 90 วันตามกฎหมาย','อบรมพนักงานเรื่องฟิชชิงและมิจฉาชีพออนไลน์',
+  'ปิดพอร์ตและบริการที่ไม่ได้ใช้งาน','มีแผนรับมือเหตุการณ์ (Incident Response Plan)'
+];
+let ck=store.get('ng_check',[]);
+function renderChk(){
+  $('#chkList').innerHTML=checks.map((t,i)=>`<label><input type="checkbox" data-i="${i}" ${ck.includes(i)?'checked':''}> ${t}</label>`).join('');
+  const pct=Math.round(ck.length/checks.length*100);
+  $('#chkScore').textContent=pct; $('#chkBar').style.width=pct+'%';
+  $('#chkBar').style.background=pct<50?'var(--bad)':pct<80?'var(--warn)':'var(--ok)';
+  $('#chkMsg').textContent=pct<50?'ความเสี่ยงสูง ควรปรึกษาผู้เชี่ยวชาญโดยเร็ว':pct<80?'อยู่ในระดับพอใช้ ยังมีจุดที่ควรปรับปรุง':'ยอดเยี่ยม! ระบบของคุณมีมาตรการที่ดี';
+}
+$('#chkList').onchange=e=>{
+  const i=+e.target.dataset.i;
+  ck=e.target.checked?[...ck,i]:ck.filter(x=>x!==i);
+  store.set('ng_check',ck); renderChk();
+};
+
+/* ---------- แจ้งปัญหา ---------- */
+let tks=store.get('ng_tickets',[]);
+const priTxt={high:'ด่วนมาก',mid:'ปานกลาง',low:'ทั่วไป'};
+function renderTk(){
+  $('#tkList').innerHTML=tks.length?tks.map((t,i)=>`<div class="ticket">
+    <div class="${t.done?'done':''}"><b>#${t.id} ${esc(t.title)}</b> <span class="tag p-${t.pri}">${priTxt[t.pri]}</span><br>
+    <small style="color:var(--mut)">${t.time}${t.detail?' · '+esc(t.detail):''}</small></div>
+    <div style="display:flex;gap:6px">
+      <button class="btn btn-out btn-sm" onclick="tkToggle(${i})">${t.done?'เปิดใหม่':'ปิดงาน'}</button>
+      <button class="btn btn-sm" style="background:var(--bad);color:#fff" onclick="tkDel(${i})">ลบ</button>
+    </div></div>`).join(''):'<p style="color:var(--mut)">ยังไม่มีรายการแจ้งปัญหา</p>';
+}
+$('#tkForm').onsubmit=e=>{
+  e.preventDefault();
+  tks.unshift({id:Date.now().toString().slice(-5),title:$('#tkTitle').value.trim(),pri:$('#tkPri').value,
+    detail:$('#tkDetail').value.trim(),time:new Date().toLocaleString('th-TH'),done:false});
+  store.set('ng_tickets',tks); e.target.reset(); renderTk(); toast('ส่งเรื่องเรียบร้อยแล้ว');
+};
+function tkToggle(i){tks[i].done=!tks[i].done;store.set('ng_tickets',tks);renderTk();}
+function tkDel(i){if(confirm('ต้องการลบรายการนี้?')){tks.splice(i,1);store.set('ng_tickets',tks);renderTk();}}
+
+/* ---------- เริ่มแอป ---------- */
+function startApp(){
+  threats=100+Math.floor(Math.random()*80);
+  addLog('info','ระบบเฝ้าระวังเริ่มทำงาน');
+  tick(); setInterval(tick,1500);
+  netCheck(); genPw(); renderChk(); renderTk();
+}
+
+/* ---------- PWA ---------- */
+let deferred;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('.install').forEach(b=>b.hidden=false);});
+function installApp(){if(deferred){deferred.prompt();deferred=null;}}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
